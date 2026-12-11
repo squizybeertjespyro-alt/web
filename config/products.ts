@@ -31,7 +31,7 @@ export const products: Product[] = [
   // GTA V PRODUCTS
   // ============================================
   {
-  id: "ovix",
+  id: "ovix_gtv",
   name: "Ovix",
   image: "/images/ovix.png",
   slug: "ovix-mod-menu-gtav",
@@ -157,7 +157,7 @@ fullDescription: "Yari is a powerful and feature-rich mod menu for Grand Theft A
   // GTA V PRODUCTS
   // ============================================
   {
-  id: "ovix",
+  id: "ovix_cs2",
   name: "Ovix CS2",
   image: "/images/ovix.png",
   slug: "ovix-mod-menu-cs2",
@@ -171,7 +171,7 @@ fullDescription: "Yari is a powerful and feature-rich mod menu for Grand Theft A
   ],
   },
    {
-  id: "ovix",
+  id: "ovix_rdr2",
   name: "Ovix RDR2",
   image: "/images/ovix.png",
   slug: "ovix-mod-menu-rdr2",
