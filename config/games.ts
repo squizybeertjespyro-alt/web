@@ -45,7 +45,14 @@ export const games: Game[] = [
     name: "Counter-strike 2",
     image: "/images/cs2.png",
     slug: "cs2-cheats",
-    comingSoon: true,
+    
+  },
+  {
+    id: "4",
+    name: "Red Dead Redemption 2",
+    image: "/images/red-dead-redemption-2.svg",
+    slug: "rdr2-cheats",
+    
   },
   
   // added some thing for meau in the future like payouts etc

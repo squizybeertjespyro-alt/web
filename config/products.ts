@@ -153,6 +153,38 @@ fullDescription: "Yari is a powerful and feature-rich mod menu for Grand Theft A
    //   { name: "Lifetime", price: 48.99, inStock: true },
    // ],
  // },
+ // ============================================
+  // GTA V PRODUCTS
+  // ============================================
+  {
+  id: "ovix",
+  name: "Ovix CS2",
+  image: "/images/ovix.png",
+  slug: "ovix-mod-menu-cs2",
+  gameSlug: "cs2-cheats",
+  shortDescription: "The best CS2 Enhanced mod menu",
+  fullDescription: "Ovix is a premium, feature-packed mod menu built for Counter-Strike 2, delivering a refined and powerful modding experience across the latest Enhanced & Expanded editions. Packed with an extensive suite of advanced player and vehicle features, deep customization, scripting capabilities, custom themes, and community-driven functionality, Ovix gives you complete control over your CS2 experience.Engineered with performance, stability, and usability in mind, Ovix combines a sleek interface with powerful features and continuous development. With regular updates and dedicated support, Ovix is built to provide a reliable, modern, and premium CS2 modding experience.",
+  status: "Undetected",
+  onSale: false,
+  options: [
+    { name: "30 Days", price: 3.99, inStock: false },
+  ],
+  },
+   {
+  id: "ovix",
+  name: "Ovix RDR2",
+  image: "/images/ovix.png",
+  slug: "ovix-mod-menu-rdr2",
+  gameSlug: "rdr2-cheats",
+  shortDescription: "The best RDR2 Enhanced mod menu",
+  fullDescription: "Ovix is a premium, feature-packed mod menu built for Red Dead Redemption 2, delivering a refined and powerful modding experience across the latest Enhanced & Expanded editions. Packed with an extensive suite of advanced player and vehicle features, deep customization, scripting capabilities, custom themes, and community-driven functionality, Ovix gives you complete control over your RDR2 experience.Engineered with performance, stability, and usability in mind, Ovix combines a sleek interface with powerful features and continuous development. With regular updates and dedicated support, Ovix is built to provide a reliable, modern, and premium RDR2 modding experience.",
+  status: "Undetected",
+  onSale: false,
+  options: [
+    { name: "Lifetime", price: 7.99, inStock: false },
+  ],
+  },
+  
   {
     id: "potassium",
    name: "Potassium",
