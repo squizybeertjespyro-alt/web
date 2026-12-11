@@ -50,7 +50,7 @@ export const games: Game[] = [
   {
     id: "4",
     name: "Red Dead Redemption 2",
-    image: "/images/red-dead-redemption-2.svg",
+    image: "/images/rdr2.png",
     slug: "rdr2-cheats",
     
   },
