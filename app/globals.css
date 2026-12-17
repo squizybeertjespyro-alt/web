@@ -4,24 +4,24 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.13 0.02 260);
+  --background: oklch(0.13 0.01 100);
   --foreground: oklch(0.95 0 0);
-  --card: oklch(0.18 0.02 260);
+  --card: oklch(0.18 0.01 100);
   --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.18 0.02 260);
+  --popover: oklch(0.18 0.01 100);
   --popover-foreground: oklch(0.95 0 0);
   --primary: oklch(86.589% 0.18013 106.151);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.22 0.02 260);
+  --secondary: oklch(0.22 0.01 100);
   --secondary-foreground: oklch(0.95 0 0);
-  --muted: oklch(0.25 0.02 260);
+  --muted: oklch(0.25 0.01 100);
   --muted-foreground: oklch(0.65 0 0);
   --accent: oklch(88.696% 0.18875 109.716);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.28 0.02 260);
-  --input: oklch(0.18 0.02 260);
+  --border: oklch(0.28 0.01 100);
+  --input: oklch(0.18 0.01 100);
   --ring: oklch(83.065% 0.16725 99.035);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);

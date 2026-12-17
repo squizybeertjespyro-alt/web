@@ -71,7 +71,7 @@ export function ProductCard({ game }: ProductCardProps) {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 p-3">
-        <h3 className="text-sm font-semibold text-purple-200 md:text-base drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]">
+        <h3 className="text-sm font-semibold text-yellow-200 md:text-base drop-shadow-[0_0_8px_rgba(249,197,24,0.5)]">
           {game.name}
         </h3>
       </div>

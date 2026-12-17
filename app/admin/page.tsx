@@ -308,7 +308,7 @@ export default function AdminPage() {
         </div>
 
         {/* Robux */}
-        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(160,0,255,0.5)" }}>
+        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(249,197,24,0.5)" }}>
           <h2 className="text-lg font-semibold">💎 Robux Stock</h2>
           <div className="flex items-center gap-3 rounded-lg border border-border bg-background p-3">
             <span className="text-sm text-muted-foreground">Current:</span>
@@ -324,7 +324,7 @@ export default function AdminPage() {
         </div>
 
         {/* Promo codes */}
-        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(160,0,255,0.5)" }}>
+        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(249,197,24,0.5)" }}>
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold"> Promo Codes</h2>
             <Button size="sm" onClick={() => fetchPromoCodes(adminKey)} disabled={promoLoading}>
@@ -404,7 +404,7 @@ export default function AdminPage() {
         </div>
 
         {/* Newsletter */}
-        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(160,0,255,0.5)" }}>
+        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(249,197,24,0.5)" }}>
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold"> Newsletter Subscribers</h2>
             <div className="flex gap-2">
@@ -431,7 +431,7 @@ export default function AdminPage() {
         </div>
 
         {/* Test email */}
-        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(160,0,255,0.5)" }}>
+        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(249,197,24,0.5)" }}>
           <h2 className="text-lg font-semibold"> Send Test Email</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
@@ -467,7 +467,7 @@ export default function AdminPage() {
         </div>
 
         {/* Broadcast */}
-        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(160,0,255,0.5)" }}>
+        <div className="cyber-card space-y-4" style={{ border: "1px solid rgba(249,197,24,0.5)" }}>
           <h2 className="text-lg font-semibold"> Broadcast Email</h2>
           <div className="space-y-2">
             <Label>Send from</Label>
