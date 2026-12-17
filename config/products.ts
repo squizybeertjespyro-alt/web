@@ -206,6 +206,43 @@ fullDescription: "Yari is a powerful and feature-rich mod menu for Grand Theft A
   },
 
   // ============================================
+  // CALAMARI PRODUCTS (keys are generated automatically after payment)
+  // To hide an option, put // in front of its line.
+  // ============================================
+  {
+    id: "rust_external",
+    name: "Rust External",
+    image: "/placeholder.jpg", // TODO: replace with /images/rust.png
+    slug: "rust-external",
+    gameSlug: "rust-cheats",
+    shortDescription: "Rust External with instant key delivery",
+    fullDescription: "Rust External by Calamari. Your license key is generated and emailed to you automatically right after your payment is confirmed. Check the status badge before you buy, and join our Discord for updates and support.",
+    status: "Undetected",
+    onSale: false,
+    options: [
+      { name: "1 Day", price: 5.99, inStock: true, calamariTypeId: 2 },
+      { name: "1 Week", price: 19.99, inStock: true, calamariTypeId: 3 },
+      { name: "1 Month", price: 44.99, inStock: true, calamariTypeId: 4 },
+    ],
+  },
+  {
+    id: "fortnite_external",
+    name: "Fortnite External",
+    image: "/placeholder.jpg", // TODO: replace with /images/fortnite.png
+    slug: "fortnite-external",
+    gameSlug: "fortnite-cheats",
+    shortDescription: "Fortnite External with instant key delivery",
+    fullDescription: "Fortnite External by Calamari. Your license key is generated and emailed to you automatically right after your payment is confirmed. Check the status badge before you buy, and join our Discord for updates and support.",
+    status: "Undetected",
+    onSale: false,
+    options: [
+      { name: "1 Day", price: 5.99, inStock: true, calamariTypeId: 6 },
+      { name: "1 Week", price: 19.99, inStock: true, calamariTypeId: 7 },
+      { name: "1 Month", price: 44.99, inStock: true, calamariTypeId: 8 },
+    ],
+  },
+
+  // ============================================
   // CALAMARI PRODUCT TEMPLATE (keys generated automatically)
   // Copy this block, remove the // and fill in. calamariTypeId comes from
   // your Calamari license options (Rust External: Day=2, Week=3, Month=4, Lifetime=5).

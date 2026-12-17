@@ -54,6 +54,18 @@ export const games: Game[] = [
     slug: "rdr2-cheats",
     
   },
+  {
+    id: "5",
+    name: "Rust",
+    image: "/calamari.webp", // TODO: replace with /images/rust.png
+    slug: "rust-cheats",
+  },
+  {
+    id: "6",
+    name: "Fortnite",
+    image: "/calamari.webp", // TODO: replace with /images/fortnite.png
+    slug: "fortnite-cheats",
+  },
   
   // added some thing for meau in the future like payouts etc
   // -------- ADD MORE GAMES BELOW --------
