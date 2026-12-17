@@ -2,7 +2,65 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import Link from "next/link";
 
-const products = [
+interface Step {
+  text: string;
+  link?: { href: string; label: string };
+  suffix?: string;
+}
+interface Section {
+  title: string;
+  steps: Step[];
+}
+interface DocProduct {
+  id: string;
+  name: string;
+  game: string;
+  shop?: string; // category slug for the "Back to shop" link (default: gtav-cheats)
+  discord: string | null;
+  discordNote?: string;
+  sections: Section[];
+}
+
+// Shared guide for products whose keys come from Calamari.
+// `injectNotes` = extra tips that only apply to one game.
+const calamariSections = (game: string, injectNotes: Step[] = []): Section[] => [
+  {
+    title: "Download & Activation",
+    steps: [
+      { text: "Your license key was emailed to the address you used at checkout. Keep it private." },
+      { text: "Go to", link: { href: "https://calamari.lol/", label: "calamari.lol" }, suffix: ", click Login, and register or log in with your own account." },
+      { text: "In your dashboard, redeem your license key (look for the license or redeem section)." },
+      { text: "Download the loader from your dashboard and extract it to a folder of your choice." },
+      { text: "Stuck on this part? Calamari's official install guide shows each step:", link: { href: "https://docs.calamari.lol/setup-guide/download-and-login", label: "Calamari install guide" } },
+    ],
+  },
+  {
+    title: "First-time Setup",
+    steps: [
+      { text: "Your PC has to meet Calamari's requirements before the loader will work. Follow their official guide:", link: { href: "https://calamari-1.gitbook.io/calamari-setup/setting-up/setting-up-the-requirements", label: "Calamari setup guide" } },
+    ],
+  },
+  {
+    title: `Launching for ${game}`,
+    steps: [
+      { text: "Close the game and any anti-cheat software before you start." },
+      { text: "Open the loader and log in with the same username and password you used on the Calamari panel." },
+      { text: `Select ${game} and click \"Launch\".` },
+      { text: "Wait for the loader to finish (green checkmark) and close completely. Don't continue until it has fully exited." },
+      { text: `Open ${game}. When a message box says \"Press OK to inject in game\", wait until the game has fully loaded into the main menu, then press OK. Pressing it too early can make it fail.` },
+      ...injectNotes,
+    ],
+  },
+  {
+    title: "Troubleshooting",
+    steps: [
+      { text: "Error codes (like 0x400) and common fixes are listed here:", link: { href: "https://calamari-1.gitbook.io/calamari-setup/troubleshooting/common-problems", label: "Calamari troubleshooting" } },
+      { text: "Still stuck? Open a ticket in our Discord and include your order number and the exact error message." },
+    ],
+  },
+];
+
+const products: DocProduct[] = [
   {
     id: "stand",
     name: "Stand",
@@ -92,6 +150,72 @@ const products = [
         ],
       },
     ],
+  },
+  {
+    id: "ovix-cs2",
+    name: "Ovix CS2",
+    game: "Counter-Strike 2",
+    shop: "cs2-cheats",
+    discord: "https://discord.gg/ESr87CR7Ux",
+    sections: [
+      {
+        title: "Activation & Installation",
+        steps: [
+          { text: "Activate your license at", link: { href: "https://ovix.one", label: "ovix.one" } },
+          { text: "Create an account, then paste your license and click \"Redeem\"." },
+          { text: "Download and install VC Redist (also available on the dashboard)." },
+          { text: "Download the Ovix Installer from the dashboard." },
+          { text: "Run the Ovix Installer. Choose a folder and provide administrator permissions." },
+          { text: "Add an antivirus exclusion for the Ovix executable." },
+          { text: "Launch Counter-Strike 2 and wait until you reach the main menu or lobby." },
+          { text: "When fully loaded, launch the Ovix Loader and log in with your credentials." },
+          { text: "Press the Inject button to inject the menu." },
+          { text: "Need more detail? Ovix's official documentation is here:", link: { href: "https://docs.ovix.one/", label: "docs.ovix.one" } },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ovix-rdr2",
+    name: "Ovix RDR2",
+    game: "Red Dead Redemption 2",
+    shop: "rdr2-cheats",
+    discord: "https://discord.gg/ESr87CR7Ux",
+    sections: [
+      {
+        title: "Activation & Installation",
+        steps: [
+          { text: "Activate your license at", link: { href: "https://ovix.one", label: "ovix.one" } },
+          { text: "Create an account, then paste your license and click \"Redeem\"." },
+          { text: "Download and install VC Redist (also available on the dashboard)." },
+          { text: "Download the Ovix Installer from the dashboard." },
+          { text: "Run the Ovix Installer. Choose a folder and provide administrator permissions." },
+          { text: "Add an antivirus exclusion for the Ovix executable." },
+          { text: "Launch Red Dead Redemption 2 and load fully into Story Mode." },
+          { text: "When fully loaded, launch the Ovix Loader and log in with your credentials." },
+          { text: "Press the Inject button to inject the menu." },
+          { text: "Need more detail? Ovix's official documentation is here:", link: { href: "https://docs.ovix.one/", label: "docs.ovix.one" } },
+        ],
+      },
+    ],
+  },
+  {
+    id: "rust-external",
+    name: "Rust External",
+    game: "Rust",
+    shop: "rust-cheats",
+    discord: "https://discord.gg/calamaris",
+    sections: calamariSections("Rust", [
+      { text: "If the menu disappears after joining a server, press OK after you have connected to the server instead of at the main menu." },
+    ]),
+  },
+  {
+    id: "fortnite-external",
+    name: "Fortnite External",
+    game: "Fortnite",
+    shop: "fortnite-cheats",
+    discord: "https://discord.gg/calamaris",
+    sections: calamariSections("Fortnite"),
   },
 ];
 
@@ -187,7 +311,7 @@ export default function DocsPage() {
 
               <div className="mt-4 flex items-center justify-between">
                 <Link
-                  href={`/product-category/gtav-cheats`}
+                  href={`/product-category/${product.shop ?? "gtav-cheats"}`}
                   className="text-sm text-primary underline hover:opacity-80"
                 >
                   ← Back to shop
