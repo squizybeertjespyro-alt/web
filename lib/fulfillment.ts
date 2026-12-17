@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { sendOrderConfirmationEmail } from "@/lib/email";
 import { sendOrderNotification } from "@/lib/discord";
+import { getCalamariTypeId, generateCalamariKeys } from "@/lib/calamari";
 
 /**
  * Marks an order paid, hands out license keys and emails them.
@@ -24,7 +25,36 @@ export async function fulfillOrder(orderId: string, fallbackEmail?: string | nul
     });
 
     for (const item of toAssign?.items ?? []) {
-      const missing = item.quantity - item.licenseKeys.length;
+      let missing = item.quantity - item.licenseKeys.length;
+
+      // Products sold through Calamari: generate the keys automatically.
+      // Only this one caller runs this (the order was claimed above), and it is
+      // never retried, because every call charges your Calamari balance.
+      const typeId = getCalamariTypeId(item.productId, item.optionName);
+      if (typeId && missing > 0) {
+        try {
+          const keys = (await generateCalamariKeys(typeId, missing)).slice(0, missing);
+          // Safety net: if saving below fails, the keys are still in your Vercel logs.
+          console.log(`Calamari keys for order ${orderId} (${item.productName} ${item.optionName}): ${keys.join(", ")}`);
+          for (const key of keys) {
+            await prisma.licenseKey.create({
+              data: {
+                productId: item.productId,
+                optionName: item.optionName,
+                key,
+                used: true,
+                usedAt: new Date(),
+                orderItemId: item.id,
+              },
+            });
+          }
+          missing -= keys.length;
+        } catch (err) {
+          // Falls through to your uploaded stock keys; otherwise the email says to contact support.
+          console.error(`Calamari generation failed for order ${orderId}:`, err);
+        }
+      }
+
       for (let i = 0; i < missing; i++) {
         for (let attempt = 0; attempt < 5; attempt++) {
           const candidate = await prisma.licenseKey.findFirst({

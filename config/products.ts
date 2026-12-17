@@ -8,6 +8,7 @@ export interface ProductOption {
   salePrice?: number;
   inStock: boolean;
   comingSoon?: boolean; // Optional: if true, the option will show a "Coming Soon" badge
+  calamariTypeId?: number; // Optional: keys are generated automatically by Calamari (needs CALAMARI_API_KEY)
 }
 
 export interface Product {
@@ -203,6 +204,29 @@ fullDescription: "Yari is a powerful and feature-rich mod menu for Grand Theft A
       { name: "Lifetime", price: 23.00, inStock: false },
     ],
   },
+
+  // ============================================
+  // CALAMARI PRODUCT TEMPLATE (keys generated automatically)
+  // Copy this block, remove the // and fill in. calamariTypeId comes from
+  // your Calamari license options (Rust External: Day=2, Week=3, Month=4, Lifetime=5).
+  // ============================================
+  // {
+  //   id: "rust_external",
+  //   name: "Rust External",
+  //   image: "/images/rust.png",
+  //   slug: "rust-external",
+  //   gameSlug: "rust-cheats",
+  //   shortDescription: "...",
+  //   fullDescription: "...",
+  //   status: "Undetected",
+  //   onSale: false,
+  //   options: [
+  //     { name: "1 Day",    price: 0.00, inStock: true, calamariTypeId: 2 },
+  //     { name: "1 Week",   price: 0.00, inStock: true, calamariTypeId: 3 },
+  //     { name: "1 Month",  price: 0.00, inStock: true, calamariTypeId: 4 },
+  //     { name: "Lifetime", price: 0.00, inStock: true, calamariTypeId: 5 },
+  //   ],
+  // },
 ];
 
 export function getProductsByGame(gameSlug: string): Product[] {
