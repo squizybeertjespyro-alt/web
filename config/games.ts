@@ -57,13 +57,13 @@ export const games: Game[] = [
   {
     id: "5",
     name: "Rust",
-    image: "/Rust-Logo.png", // TODO: replace with /images/rust.png
+    image: "/images/Rust-Logo.png", // TODO: replace with /images/rust.png
     slug: "rust-cheats",
   },
   {
     id: "6",
     name: "Fortnite",
-    image: "/fortnite-logo-fortnite-icon-transparent-free-png.webp", // TODO: replace with /images/fortnite.png
+    image: "/images/fortnite-logo-fortnite-icon-transparent-free-png.webp", // TODO: replace with /images/fortnite.png
     slug: "fortnite-cheats",
   },
   

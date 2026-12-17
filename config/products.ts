@@ -210,9 +210,9 @@ fullDescription: "Yari is a powerful and feature-rich mod menu for Grand Theft A
   // To hide an option, put // in front of its line.
   // ============================================
   {
-    id: "rust_external",
-    name: "Rust External",
-    image: "/calamari.webp", // TODO: replace with /images/rust.png
+    id: "rust_external-calamari",
+    name: "Rust External (Calamari)",
+    image: "/images/calamari.webp", // TODO: replace with /images/rust.png
     slug: "rust-external",
     gameSlug: "rust-cheats",
     shortDescription: "Rust External with instant key delivery",
@@ -226,9 +226,9 @@ fullDescription: "Yari is a powerful and feature-rich mod menu for Grand Theft A
     ],
   },
   {
-    id: "fortnite_external",
-    name: "Fortnite External",
-    image: "/calamari.webp", // TODO: replace with /images/fortnite.png
+    id: "fortnite_external-calamari",
+    name: "Fortnite External (Calamari)",
+    image: "/images/calamari.webp", // TODO: replace with /images/fortnite.png
     slug: "fortnite-external",
     gameSlug: "fortnite-cheats",
     shortDescription: "Fortnite External with instant key delivery",
