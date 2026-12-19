@@ -81,8 +81,8 @@ function ProductCard({ product }: { product: Product }) {
     <Link
       href={product.comingSoon ? "#" : `/product/${product.slug}`}
       onClick={product.comingSoon ? (e) => e.preventDefault() : undefined}
-      className={`group relative overflow-hidden rounded-lg bg-card transition-all duration-300 ${
-        product.comingSoon ? "cursor-default opacity-80" : "hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/10"
+      className={`group relative overflow-hidden rounded-lg bg-card border border-border transition-colors ${
+        product.comingSoon ? "cursor-default opacity-80" : "hover:border-primary/50"
       }`}
     >
       {product.onSale && !product.comingSoon && (
@@ -111,7 +111,7 @@ function ProductCard({ product }: { product: Product }) {
           src={product.image}
           alt={product.name}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
+          className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
         />
       </div>

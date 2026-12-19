@@ -13,6 +13,12 @@ interface ProductCardProps {
 export function ProductCard({ game }: ProductCardProps) {
   const [inStock, setInStock] = useState<boolean | null>(null);
 
+  // Lowest price across this game's products, shown as "From $X"
+  const prices = products
+    .filter((p) => p.gameSlug === game.slug && !p.comingSoon)
+    .flatMap((p) => p.options.filter((o) => !o.comingSoon).map((o) => o.salePrice ?? o.price));
+  const fromPrice = prices.length > 0 ? Math.min(...prices) : null;
+
   useEffect(() => {
     if (game.comingSoon) return; // skip stock check for coming soon games
 
@@ -42,38 +48,39 @@ export function ProductCard({ game }: ProductCardProps) {
   return (
     <Link
       href={`/product-category/${game.slug}`}
-      className="cyber-card group relative block overflow-hidden"
+      className="cyber-card block overflow-hidden"
+      style={{ padding: 0 }}
     >
-      <div className="relative aspect-square overflow-hidden">
+      <div className="relative aspect-square overflow-hidden bg-black/30">
         <Image
           src={game.image}
           alt={game.name}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
+          className="object-cover"
           sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, (max-width: 1280px) 20vw, 16vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {/* Badge */}
         {game.comingSoon ? (
-          <div className="absolute top-2 right-2 rounded-full px-2 py-0.5 text-[10px] font-bold bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
+          <div className="absolute top-2 right-2 rounded px-2 py-0.5 text-[10px] font-semibold bg-black/70 text-yellow-400 border border-yellow-500/30">
             Coming Soon
           </div>
         ) : inStock !== null ? (
-          <div className={`absolute top-2 right-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+          <div className={`absolute top-2 right-2 rounded px-2 py-0.5 text-[10px] font-semibold bg-black/70 border ${
             inStock
-              ? "bg-green-500/20 text-green-400 border border-green-500/30"
-              : "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
+              ? "text-green-400 border-green-500/30"
+              : "text-yellow-400 border-yellow-500/30"
           }`}>
             {inStock ? "In Stock" : "Stock Soon"}
           </div>
         ) : null}
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 p-3">
-        <h3 className="text-sm font-semibold text-yellow-200 md:text-base drop-shadow-[0_0_8px_rgba(249,197,24,0.5)]">
-          {game.name}
-        </h3>
+      <div className="px-3 py-2.5">
+        <h3 className="text-sm font-semibold text-foreground md:text-base">{game.name}</h3>
+        {!game.comingSoon && fromPrice !== null && (
+          <p className="mt-0.5 text-xs text-muted-foreground">From ${fromPrice.toFixed(2)}</p>
+        )}
       </div>
     </Link>
   );

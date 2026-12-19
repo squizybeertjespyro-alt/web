@@ -1,54 +1,39 @@
+/* Flat, quiet dark UI: solid surfaces, thin borders, one accent colour (yellow) used sparingly. */
+
 body {
   margin: 0;
-  background: radial-gradient(circle at top, #332f00, #141200 60%, #000);
-  color: white;
-  font-family: Arial, sans-serif;
+  background: #0f0f0e;
+  color: #ededeb;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .cyber-card {
-  background: rgba(40, 39, 0, 0.6);
-  border: 1px solid rgba(249, 197, 24, 0.492);
-  backdrop-filter: blur(10px);
-  border-radius: 16px;
+  background: #171716;
+  border: 1px solid #2a2a27;
+  border-radius: 10px;
   padding: 12px;
-  transition: 0.2s;
+  transition: border-color 0.15s ease;
 }
 
 .cyber-card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 25px rgba(255, 196, 0, 0.8);
-  border-color: rgba(255, 196, 0, 0.8);
+  border-color: rgba(240, 220, 63, 0.45);
 }
 
 .cyber-btn {
-  background: linear-gradient(90deg, #f0dc3f, #f0dc3f);
-  color: white;
+  background: #f0dc3f;
+  color: #111;
+  font-weight: 600;
   border: none;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 0.15s ease;
 }
 
 .cyber-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 20px rgba(255, 234, 0, 0.6);
-}
-@keyframes bgMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  background: #ddc92f;
 }
 
 .cyber-bg {
-  background: linear-gradient(
-    -45deg,
-    #000000,
-    #000000,
-    #000000,
-    #000000,
-    #000
-  );
-  background-size: 400% 400%;
-  animation: bgMove 12s ease infinite;
+  background: #0f0f0e;
 }
