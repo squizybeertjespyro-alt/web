@@ -113,44 +113,44 @@ const products: DocProduct[] = [
       },
     ],
   },
-  {
-    id: "cherax",
-    name: "Cherax",
-    game: "GTA V",
-    discord: "https://discord.gg/cherax",
-    sections: [
-      {
-        title: "Download & Activation",
-        steps: [
-          { text: "Download the loader from", link: { href: "https://cherax.menu/loader", label: "cherax.menu/loader" } },
-          { text: "Run the loader and log in with your Cherax account." },
-          { text: "Pick your game version (GTA V Legacy, Enhanced, etc.), menu version (Standard, Premium, Prime), and platform (Social Club, Steam, Epic Games)." },
-          { text: "Press Start GTA V will launch and Cherax injects automatically." },
-          { text: "Open the menu with the End key (or Ctrl + Numpad 1), or use the on-screen keyboard." },
-          { text: "Note: If using Prime with BattlEye, press F7 once in-game to trigger injection." },
-          { text: "The loader auto-updates every time you start it you always get the latest build." },
-        ],
-      },
-    ],
-  },
-  {
-    id: "yari",
-    name: "Yari",
-    game: "GTA V",
-    discord: "https://discord.com/invite/cB23b7Btwr",
-    sections: [
-      {
-        title: "Getting Started",
-        steps: [
-          { text: "Create an account at", link: { href: "https://yari.one", label: "yari.one" } },
-          { text: "Have your license key ready." },
-          { text: "Download the Yari Launcher from your dashboard." },
-          { text: "Run the launcher and log in with your credentials." },
-          { text: "Launch GTA V and inject using the launcher." },
-        ],
-      },
-    ],
-  },
+  // {
+  //   id: "cherax",
+  //   name: "Cherax",
+  //   game: "GTA V",
+  //   discord: "https://discord.gg/cherax",
+  //   sections: [
+  //     {
+  //       title: "Download & Activation",
+  //       steps: [
+  //         { text: "Download the loader from", link: { href: "https://cherax.menu/loader", label: "cherax.menu/loader" } },
+  //         { text: "Run the loader and log in with your Cherax account." },
+  //         { text: "Pick your game version (GTA V Legacy, Enhanced, etc.), menu version (Standard, Premium, Prime), and platform (Social Club, Steam, Epic Games)." },
+  //         { text: "Press Start GTA V will launch and Cherax injects automatically." },
+  //         { text: "Open the menu with the End key (or Ctrl + Numpad 1), or use the on-screen keyboard." },
+  //         { text: "Note: If using Prime with BattlEye, press F7 once in-game to trigger injection." },
+  //         { text: "The loader auto-updates every time you start it you always get the latest build." },
+  //       ],
+  //     },
+  //   ],
+  // },
+  // {
+  //   id: "yari",
+  //   name: "Yari",
+  //   game: "GTA V",
+  //   discord: "https://discord.com/invite/cB23b7Btwr",
+  //   sections: [
+  //     {
+  //       title: "Getting Started",
+  //       steps: [
+  //         { text: "Create an account at", link: { href: "https://yari.one", label: "yari.one" } },
+  //         { text: "Have your license key ready." },
+  //         { text: "Download the Yari Launcher from your dashboard." },
+  //         { text: "Run the launcher and log in with your credentials." },
+  //         { text: "Launch GTA V and inject using the launcher." },
+  //       ],
+  //     },
+  //   ],
+  // },
   {
     id: "ovix-cs2",
     name: "Ovix CS2",
