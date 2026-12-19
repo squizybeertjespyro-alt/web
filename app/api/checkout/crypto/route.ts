@@ -1,18 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/auth";
+import { TOS_VERSION, getClientIp } from "@/lib/tos";
 import { priceCart, redeemPromo, isValidEmail, CheckoutError } from "@/lib/pricing";
 
 export async function POST(req: NextRequest) {
   try {
     // Only item identity + quantity + promo code are read from the client.
     // Any price / discountedTotal sent by the browser is ignored.
-    const { items, email, promoCode } = await req.json();
+    const { items, email, promoCode, acceptedTos } = await req.json();
 
     const user = await getUser();
     const customerEmail = user?.email ?? email;
     if (!isValidEmail(customerEmail)) {
       return NextResponse.json({ error: "A valid email is required" }, { status: 400 });
+    }
+
+    // The customer must have ticked the Terms of Service box.
+    if (acceptedTos !== true) {
+      return NextResponse.json(
+        { error: "You must accept the Terms of Service to check out." },
+        { status: 400 }
+      );
     }
 
     const cart = await priceCart(items, promoCode);
@@ -31,6 +40,9 @@ export async function POST(req: NextRequest) {
         guestEmail: user ? null : customerEmail,
         status: "pending",
         paymentMethod: "crypto",
+        tosAcceptedAt: new Date(),
+        tosVersion: TOS_VERSION,
+        tosAcceptedIp: getClientIp(req),
         total: cart.total,
         items: {
           create: cart.items.map((item) => ({

@@ -32,6 +32,7 @@ export default function CheckoutPage() {
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [acceptedTos, setAcceptedTos] = useState(false);
 
   const [promoInput, setPromoInput] = useState("");
   const [promoLoading, setPromoLoading] = useState(false);
@@ -83,6 +84,11 @@ export default function CheckoutPage() {
   const handleCheckout = async () => {
     setError("");
 
+    if (!acceptedTos) {
+      setError("Please accept the Terms of Service to continue.");
+      return;
+    }
+
     if (payMethod === "discord") {
       window.open(`https://discord.gg/StD5bzsYHt`, "_blank");
       return;
@@ -100,6 +106,7 @@ export default function CheckoutPage() {
             items,
             email: user?.email ?? email,
             promoCode: appliedPromo?.code,
+            acceptedTos: true,
           }),
         });
         const data = await res.json();
@@ -116,6 +123,7 @@ export default function CheckoutPage() {
             items,
             email: user?.email ?? email,
             promoCode: appliedPromo?.code,
+            acceptedTos: true,
           }),
         });
         const data = await res.json();
@@ -209,7 +217,24 @@ export default function CheckoutPage() {
               <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-3 text-sm text-destructive">{error}</div>
             )}
 
-            <Button onClick={handleCheckout} disabled={loading} size="lg" className="w-full">
+            {/* Terms of Service */}
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-card p-4">
+              <input
+                type="checkbox"
+                checked={acceptedTos}
+                onChange={(e) => setAcceptedTos(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#f0dc3f]"
+              />
+              <span className="text-sm text-muted-foreground">
+                I have read and agree to the{" "}
+                <Link href="/tos" target="_blank" className="text-primary underline">
+                  Terms of Service
+                </Link>
+                .
+              </span>
+            </label>
+
+            <Button onClick={handleCheckout} disabled={loading || !acceptedTos} size="lg" className="w-full">
               <Lock className="mr-2 h-4 w-4" />
               {loading ? "Processing…"
                 : payMethod === "discord" ? "Continue to Discord"
