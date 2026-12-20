@@ -21,6 +21,7 @@ export interface Game {
   image: string;
   slug: string;
   comingSoon?: boolean; // Optional: if true, the game will show a "Coming Soon" badge
+  imageFit?: "cover" | "contain"; // "contain" = show the whole image (use for wide logos)
 }
 
 export const games: Game[] = [
@@ -59,12 +60,14 @@ export const games: Game[] = [
     name: "Rust",
     image: "/images/Rust-Logo.png", // TODO: replace with /images/rust.png
     slug: "rust-cheats",
+    imageFit: "contain",
   },
   {
     id: "6",
     name: "Fortnite",
     image: "/images/fortnite-logo-fortnite-icon-transparent-free-png.webp", // TODO: replace with /images/fortnite.png
     slug: "fortnite-cheats",
+    imageFit: "contain",
   },
   
   // added some thing for meau in the future like payouts etc

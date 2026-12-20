@@ -56,7 +56,7 @@ export function ProductCard({ game }: ProductCardProps) {
           src={game.image}
           alt={game.name}
           fill
-          className="object-cover"
+          className={game.imageFit === "contain" ? "object-contain p-5" : "object-cover"}
           sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, (max-width: 1280px) 20vw, 16vw"
         />
 
