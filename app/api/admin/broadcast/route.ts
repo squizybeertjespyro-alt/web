@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
               <div style="font-size:15px; line-height:1.7; color:#ddd; white-space:pre-wrap;">${message}</div>
             </div>
             <p style="margin-top:32px; color:#555; font-size:12px; text-align:center;">
-              ${siteConfig.name} · <a href="https://discord.gg/hardduckmarket" style="color:#aaa;">Discord</a>
+              ${siteConfig.name} · <a href="https://discord.gg/StD5bzsYHt" style="color:#aaa;">Discord</a>
             </p>
           </div>
         </body>
